@@ -1,7 +1,7 @@
 ---
 title: Project state — auto-generated
 category: synthesis
-generated: 2026-11-13T21:51:19.593Z
+generated: 2026-11-29T22:16:42.684Z
 generator: scripts/wiki-state.mjs
 ---
 
@@ -9,7 +9,7 @@ Auto-generated snapshot of what is currently shipped. **Source of truth for ship
 
 Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `app/` or `components/` to fire the pre-commit hook.
 
-## Routes (61)
+## Routes (62)
 
 | Route | File | Last shipped |
 |-------|------|--------------|
@@ -39,6 +39,7 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | `/admin/(authed)/bookings` | [app/admin/(authed)/bookings/page.tsx](../app/admin/(authed)/bookings/page.tsx) | 2026-06-12 |
 | `/admin/(authed)/cdmp` | [app/admin/(authed)/cdmp/page.tsx](../app/admin/(authed)/cdmp/page.tsx) | 2026-06-03 |
 | `/admin/(authed)/diagnostic` | [app/admin/(authed)/diagnostic/page.tsx](../app/admin/(authed)/diagnostic/page.tsx) | 2026-05-15 |
+| `/admin/(authed)/enquiries` | [app/admin/(authed)/enquiries/page.tsx](../app/admin/(authed)/enquiries/page.tsx) | unknown |
 | `/admin/(authed)/integrations` | [app/admin/(authed)/integrations/page.tsx](../app/admin/(authed)/integrations/page.tsx) | 2026-05-15 |
 | `/admin/(authed)/integrations/[slug]` | [app/admin/(authed)/integrations/[slug]/page.tsx](../app/admin/(authed)/integrations/[slug]/page.tsx) | 2026-11-03 |
 | `/admin/(authed)/knowledge` | [app/admin/(authed)/knowledge/page.tsx](../app/admin/(authed)/knowledge/page.tsx) | 2026-07-31 |
@@ -75,13 +76,14 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | `/tools/cdmp-practice/specialist/[area]` | [app/tools/cdmp-practice/specialist/[area]/page.tsx](../app/tools/cdmp-practice/specialist/[area]/page.tsx) | 2026-06-29 |
 | `/tools/watermark-remover` | [app/tools/watermark-remover/page.tsx](../app/tools/watermark-remover/page.tsx) | 2026-08-23 |
 
-## API endpoints (140)
+## API endpoints (142)
 
 | Endpoint | File | Last shipped |
 |----------|------|--------------|
 | `/api/admin/auth-settings` | [app/api/admin/auth-settings/route.ts](../app/api/admin/auth-settings/route.ts) | 2026-05-26 |
 | `/api/admin/bookings/[id]/status` | [app/api/admin/bookings/[id]/status/route.ts](../app/api/admin/bookings/[id]/status/route.ts) | 2026-06-12 |
 | `/api/admin/consultant/profile` | [app/api/admin/consultant/profile/route.ts](../app/api/admin/consultant/profile/route.ts) | 2026-06-12 |
+| `/api/admin/enquiries/[id]` | [app/api/admin/enquiries/[id]/route.ts](../app/api/admin/enquiries/[id]/route.ts) | unknown |
 | `/api/admin/google-oauth/cb` | [app/api/admin/google-oauth/cb/route.ts](../app/api/admin/google-oauth/cb/route.ts) | 2026-05-31 |
 | `/api/admin/google-oauth/disconnect` | [app/api/admin/google-oauth/disconnect/route.ts](../app/api/admin/google-oauth/disconnect/route.ts) | 2026-05-22 |
 | `/api/admin/google-oauth/start` | [app/api/admin/google-oauth/start/route.ts](../app/api/admin/google-oauth/start/route.ts) | 2026-05-15 |
@@ -188,6 +190,7 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | `/api/diagnostic/share/[id]/revoke` | [app/api/diagnostic/share/[id]/revoke/route.ts](../app/api/diagnostic/share/[id]/revoke/route.ts) | 2026-06-03 |
 | `/api/events` | [app/api/events/route.ts](../app/api/events/route.ts) | 2026-05-18 |
 | `/api/health/cron` | [app/api/health/cron/route.ts](../app/api/health/cron/route.ts) | 2026-11-03 |
+| `/api/health/enquiry` | [app/api/health/enquiry/route.ts](../app/api/health/enquiry/route.ts) | unknown |
 | `/api/models` | [app/api/models/route.ts](../app/api/models/route.ts) | 2026-11-02 |
 | `/api/organisations` | [app/api/organisations/route.ts](../app/api/organisations/route.ts) | 2026-06-15 |
 | `/api/organisations/[id]` | [app/api/organisations/[id]/route.ts](../app/api/organisations/[id]/route.ts) | 2026-06-15 |
@@ -220,7 +223,7 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | `/api/rules/[id]/toggle` | [app/api/rules/[id]/toggle/route.ts](../app/api/rules/[id]/toggle/route.ts) | 2026-06-08 |
 | `/api/search` | [app/api/search/route.ts](../app/api/search/route.ts) | 2026-06-14 |
 
-## Components (107)
+## Components (110)
 
 | File | Last shipped |
 |------|--------------|
@@ -234,6 +237,7 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | [components/admin/radar/radar-state.test.ts](../components/admin/radar/radar-state.test.ts) | 2026-11-02 |
 | [components/admin/radar/radar-state.ts](../components/admin/radar/radar-state.ts) | 2026-11-06 |
 | [components/analytics/analytics-client.tsx](../components/analytics/analytics-client.tsx) | 2026-05-18 |
+| [components/analytics/campaign-capture.tsx](../components/analytics/campaign-capture.tsx) | unknown |
 | [components/analytics/consent-banner.tsx](../components/analytics/consent-banner.tsx) | 2026-07-25 |
 | [components/analytics/consent.test.ts](../components/analytics/consent.test.ts) | 2026-07-25 |
 | [components/analytics/consent.ts](../components/analytics/consent.ts) | 2026-07-25 |
@@ -266,6 +270,8 @@ Do not hand-edit. Regenerate with `pnpm wiki:state` or stage any change under `a
 | [components/clients/client-form.tsx](../components/clients/client-form.tsx) | 2026-06-15 |
 | [components/clients/clients-view.tsx](../components/clients/clients-view.tsx) | 2026-06-15 |
 | [components/contact/contact-form.tsx](../components/contact/contact-form.tsx) | 2026-05-15 |
+| [components/contact/mailto.test.ts](../components/contact/mailto.test.ts) | unknown |
+| [components/contact/mailto.ts](../components/contact/mailto.ts) | unknown |
 | [components/diagnostic/recommended-readings.tsx](../components/diagnostic/recommended-readings.tsx) | 2026-05-24 |
 | [components/icons/social.tsx](../components/icons/social.tsx) | 2026-11-02 |
 | [components/json-ld.tsx](../components/json-ld.tsx) | 2026-06-29 |

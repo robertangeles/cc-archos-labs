@@ -1,19 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { readTags } from "../../lib/campaign-tags";
+import { buildMailto } from "./mailto";
 
 type FormStatus =
   | { kind: "idle" }
   | { kind: "submitting" }
   | { kind: "success" }
-  | { kind: "error"; message: string };
+  | { kind: "error"; message: string; fallback?: { href: string; trimmed: boolean } };
 
 const inputClass =
   "w-full rounded-md border border-hairline bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-subtle/60 transition-colors duration-150 focus:border-primary focus:outline-none";
 
 const labelClass = "text-[13px] font-medium uppercase tracking-[0.08em] text-ink-subtle";
 
-export function ContactForm() {
+export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,7 +30,10 @@ export function ContactForm() {
       organisation: String(data.get("organisation") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
       website: String(data.get("website") ?? ""), // honeypot
+      tags: readTags(),
     };
+    // Offered whenever sending failed, as opposed to the input being wrong.
+    const fallback = () => buildMailto(fallbackEmail, payload);
 
     setStatus({ kind: "submitting" });
 
@@ -54,11 +59,13 @@ export function ContactForm() {
         message:
           json?.error ??
           "We couldn't send your message. Please try again in a minute.",
+        fallback: res.status === 400 ? undefined : fallback(),
       });
     } catch {
       setStatus({
         kind: "error",
         message: "Network error. Please try again.",
+        fallback: fallback(),
       });
     }
   }
@@ -152,12 +159,19 @@ export function ContactForm() {
       </label>
 
       {status.kind === "error" ? (
-        <p
-          role="alert"
-          className="text-sm leading-[1.6] text-semantic-error"
-        >
-          {status.message}
-        </p>
+        <div role="alert" className="text-sm leading-[1.6]">
+          <p className="text-semantic-error">{status.message}</p>
+          {status.fallback ? (
+            <p className="mt-2 text-ink-subtle">
+              Or email{" "}
+              <a href={status.fallback.href} className="text-primary underline underline-offset-2">
+                {fallbackEmail}
+              </a>
+              . The link includes what you typed
+              {status.fallback.trimmed ? " (shortened to fit; your full text is still in the form)" : ""}.
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="flex items-center justify-between gap-x-4">

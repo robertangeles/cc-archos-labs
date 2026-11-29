@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "../../components/contact/contact-form";
-import { buildPageMetadata } from "../../lib/site-config";
+import { buildPageMetadata, getSiteSettings } from "../../lib/site-config";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
@@ -11,7 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contactEmail } = await getSiteSettings();
   return (
     <main className="flex flex-1 flex-col bg-canvas">
       <section className="mx-auto w-full max-w-[760px] px-6 pt-24 pb-32 md:px-12">
@@ -32,7 +33,7 @@ export default function ContactPage() {
         </p>
 
         <div className="mt-12">
-          <ContactForm />
+          <ContactForm fallbackEmail={contactEmail} />
         </div>
       </section>
     </main>

@@ -10,6 +10,7 @@ import {
 import { MetaPixel } from "../components/analytics/meta-pixel";
 import { GoogleAnalytics } from "../components/analytics/google-analytics";
 import { ConsentBanner } from "../components/analytics/consent-banner";
+import { CampaignCapture } from "../components/analytics/campaign-capture";
 import { consentDefaultSnippet } from "../components/analytics/consent";
 import { SearchProvider } from "../components/search/search-provider";
 import { getSignedInLead } from "../lib/lead-display";
@@ -183,6 +184,7 @@ export default async function RootLayout({
               process.env.NEXT_PUBLIC_FB_PIXEL_ID,
           )}
         />
+        <CampaignCapture />
         {/* One @graph, one script tag. Was two separate blocks with no
             cross-references between them. */}
         <script

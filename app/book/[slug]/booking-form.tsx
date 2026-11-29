@@ -9,6 +9,7 @@ import {
   groupSlotsByDate,
   type AvailableSlotWire,
 } from "../../../components/booking/calendar-picker";
+import { readTags } from "../../../lib/campaign-tags";
 
 // Public Book-a-Call form. Multi-step flow:
 //
@@ -242,11 +243,7 @@ export function BookingForm({
           : [],
       prospectTimezone,
       utm: {
-        source: getQueryParam("utm_source"),
-        medium: getQueryParam("utm_medium"),
-        campaign: getQueryParam("utm_campaign"),
-        content: getQueryParam("utm_content"),
-        term: getQueryParam("utm_term"),
+        ...readTags(),
         referrer: typeof document !== "undefined" ? document.referrer : null,
       },
       website, // honeypot — server expects empty
@@ -579,10 +576,4 @@ function Field({
       {children}
     </div>
   );
-}
-
-
-function getQueryParam(name: string): string | null {
-  if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get(name);
 }

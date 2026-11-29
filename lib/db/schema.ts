@@ -1888,6 +1888,42 @@ export type NewsletterSignup = typeof newsletterSignup.$inferSelect;
 export type NewNewsletterSignup = typeof newsletterSignup.$inferInsert;
 
 // ============================================================================
+// contact_enquiry — saved contact form submissions (migration 0047)
+// ============================================================================
+// Saved before the email is sent, so a failed send loses nothing.
+// lib/enquiry.ts is the only reader and writer. 2NF; no foreign keys.
+
+export const contactEnquiry = pgTable(
+  "contact_enquiry",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    organisation: text("organisation").notNull(),
+    message: text("message").notNull(),
+    isEmailSent: boolean("is_email_sent").notNull().default(false),
+    handledAt: timestamp("handled_at", { withTimezone: true }),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    // Admin list (newest first), hourly ceiling count and purge.
+    index("contact_enquiry_created_at_idx").on(table.createdAt),
+    // Health check: unsent, unhandled enquiries older than 15 minutes.
+    index("contact_enquiry_unsent_idx")
+      .on(table.createdAt)
+      .where(sql`${table.isEmailSent} = false AND ${table.handledAt} IS NULL`),
+  ],
+);
+
+// ============================================================================
 // Relations — Translation Layer
 // ============================================================================
 

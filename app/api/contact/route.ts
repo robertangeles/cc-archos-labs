@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { getResend } from "../../../lib/resend";
-import { getIntegrationConfig } from "../../../lib/integration-config";
+import { parseTags } from "../../../lib/campaign-tags";
+import { submitEnquiry } from "../../../lib/enquiry";
 import { rateLimit, clientIpFromRequest } from "../../../lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -18,7 +18,11 @@ const ContactSchema = z.object({
   message: z.string().trim().min(10, "Tell us a little more").max(4000),
   // Honeypot. Real users don't fill this; bots usually do. Reject if present.
   website: z.string().max(0).optional(),
+  // Campaign tags. Cleaned, never validated: a bad tag cannot block an enquiry.
+  tags: z.unknown().optional(),
 });
+
+const SEND_FAILED = "We couldn't send your message right now. Please try again.";
 
 export async function POST(request: Request) {
   const ip = clientIpFromRequest(request);
@@ -59,75 +63,24 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  const recipient = await getContactRecipient();
-
-  const { name, email, organisation, message } = parsed.data;
-
-  // Plain-text body. No HTML interpolation of user input — defends against
-  // any HTML/script injection in the forwarded email.
-  const text = [
-    `New enquiry from archoslabs.xyz`,
-    ``,
-    `Name:         ${name}`,
-    `Email:        ${email}`,
-    `Organisation: ${organisation}`,
-    ``,
-    `Message:`,
+  const { name, email, organisation, message, tags } = parsed.data;
+  const result = await submitEnquiry({
+    name,
+    email,
+    organisation,
     message,
-    ``,
-    `--`,
-    `Source IP:    ${ip}`,
-    `Submitted:    ${new Date().toISOString()}`,
-  ].join("\n");
+    tags: parseTags(tags),
+    ip,
+  });
 
-  try {
-    const { resend, from } = await getResend();
-    const result = await resend.emails.send({
-      from,
-      to: recipient,
-      replyTo: email,
-      subject: `Archos Labs enquiry — ${name} (${organisation})`,
-      text,
-    });
-
-    if (result.error) {
-      console.error("Resend send failed:", result.error);
-      return Response.json(
-        {
-          ok: false,
-          error: "We couldn't send your message right now. Please try again.",
-        },
-        { status: 502 },
-      );
-    }
-
-    return Response.json({ ok: true });
-  } catch (err) {
-    console.error("Contact form crash:", err);
-    return Response.json(
-      {
-        ok: false,
-        error: "We couldn't send your message right now. Please try again.",
-      },
-      { status: 500 },
-    );
+  switch (result) {
+    case "sent":
+      return Response.json({ ok: true });
+    case "over-ceiling":
+      return Response.json({ ok: false, error: SEND_FAILED }, { status: 429 });
+    case "send-rejected":
+      return Response.json({ ok: false, error: SEND_FAILED }, { status: 502 });
+    case "send-crashed":
+      return Response.json({ ok: false, error: SEND_FAILED }, { status: 500 });
   }
-}
-
-// Resolves the email address that receives contact-form submissions.
-// Reads from the DB-backed integration_secrets row (or env fallback
-// during the grace window). Falls back to a hardcoded address only if
-// the loader is unreachable AND no env value is set — last-resort
-// defense so a misconfiguration doesn't black-hole a real enquiry.
-async function getContactRecipient(): Promise<string> {
-  try {
-    const config = await getIntegrationConfig();
-    if (config.contactRecipientEmail) return config.contactRecipientEmail;
-  } catch (err) {
-    console.error(
-      "[contact] integration config unreachable, falling back:",
-      err,
-    );
-  }
-  return process.env.CONTACT_RECIPIENT_EMAIL ?? "rob.angeles@archoslabs.xyz";
 }

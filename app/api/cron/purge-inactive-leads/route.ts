@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { purgeOldEnquiries } from "../../../../lib/enquiry";
 import { purgeInactiveLeads } from "../../../../lib/retention/purge-inactive-leads";
 
 // POST /api/cron/purge-inactive-leads
@@ -7,6 +8,9 @@ import { purgeInactiveLeads } from "../../../../lib/retention/purge-inactive-lea
 // window on lead accounts (per /privacy). Deletes the lead row plus all
 // linked assessment_session + report_output + share_token + magic_link_token
 // rows for leads with no activity in 24 months.
+//
+// The same run deletes contact enquiries older than 365 days. Each deletion runs
+// even if the other fails.
 //
 // Auth is the shared Bearer CRON_SECRET — every other caller is rejected
 // with 401. Idempotent: rerunning the same day finds zero candidates.
@@ -36,20 +40,33 @@ export async function POST(request: NextRequest) {
   }
 
   const runStart = Date.now();
-  try {
-    const result = await purgeInactiveLeads({ now: new Date() });
-    return NextResponse.json({
-      ok: true,
-      leadsDeleted: result.leadsDeleted,
-      sessionsDeleted: result.sessionsDeleted,
-      cutoffAt: result.cutoffAt,
-      durationMs: Date.now() - runStart,
-    });
-  } catch (err) {
-    console.error("[cron/purge-inactive-leads] purge failed:", err);
+  const now = new Date();
+  const [leads, enquiries] = await Promise.allSettled([
+    purgeInactiveLeads({ now }),
+    purgeOldEnquiries(now),
+  ]);
+  if (leads.status === "rejected") {
+    console.error("[cron/purge-inactive-leads] purge failed:", leads.reason);
+  }
+  if (enquiries.status === "rejected") {
+    const reason = enquiries.reason;
+    console.error(
+      "[cron/purge-inactive-leads] enquiry purge failed:",
+      reason instanceof Error ? reason.name : "unknown",
+    );
+  }
+  if (leads.status === "rejected" || enquiries.status === "rejected") {
     return NextResponse.json(
       { ok: false, error: "Purge failed." },
       { status: 500 },
     );
   }
+  return NextResponse.json({
+    ok: true,
+    leadsDeleted: leads.value.leadsDeleted,
+    sessionsDeleted: leads.value.sessionsDeleted,
+    enquiriesDeleted: enquiries.value,
+    cutoffAt: leads.value.cutoffAt,
+    durationMs: Date.now() - runStart,
+  });
 }

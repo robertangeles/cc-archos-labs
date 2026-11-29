@@ -21,6 +21,7 @@ const SETTINGS = {
   ogImageUrl: "/opengraph-image",
   twitterHandle: "archoslabsxyz",
   linkedinUrl: "",
+  contactEmail: "hello@example.com",
 };
 
 vi.mock("./db", () => ({
