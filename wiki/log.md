@@ -3129,3 +3129,9 @@ Touched: [[news-draft-pipeline]], [[news-draft-runbook]], [[2026-11-18-fixed-pho
 Contact messages are now saved before sending, with campaign tags, an admin list, an unsent alert and 365-day deletion. Migration 0047 applied to DEV only. Full suite 2995 passed, `tsc`, lint and build clean; the code ran against real local Postgres and in a browser. Found and left as is: the contact honeypot's "pretend success" branch cannot be reached, because the schema refuses a filled honeypot with 400 first. PROD steps: [[contact-enquiries]].
 
 Touched: [[contact-enquiries]], `index.md`, `log.md`.
+
+## 2026-11-30 — Migration 0047 applied to PROD
+
+Backed up PROD, confirmed 0047 was the only pending file, applied it, verified 12 columns, 3 indexes, 0 rows.
+
+Touched: [[deployment-architecture]], [[contact-enquiries]], `log.md`.

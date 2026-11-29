@@ -2,13 +2,13 @@
 title: Contact enquiries — saved, traceable, alerted
 category: entity
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 related: [[deployment-architecture]], [[2026-10-26-pglite-accepts-what-postgres-js-rejects]]
 ---
 
 Every contact form message is saved before it is emailed, so a failed send loses nothing.
 
-**Status: built and tested on DEV. Not on PROD.**
+**Status: PROD table created 2026-11-30 (migration 0047, release step 1). The code ships with PR #275.**
 
 ## Pieces
 - `contact_enquiry` table: `drizzle/0047_contact_enquiry.sql`. `lib/enquiry.ts` is its only reader and writer.
