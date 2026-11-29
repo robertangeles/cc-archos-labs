@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { clearTags } from "../../lib/campaign-tags";
 import { CONSENT_KEY, applyConsent } from "./consent";
 
 // Two-button cookie banner. Shows once (until a choice is stored), applies the
@@ -29,6 +30,7 @@ export function ConsentBanner({ enabled }: { enabled?: boolean }) {
 
   function choose(granted: boolean) {
     applyConsent(granted);
+    if (!granted) clearTags();
     setVisible(false);
   }
 

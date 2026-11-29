@@ -134,6 +134,19 @@ describe("createBookingInputSchema", () => {
     expect(parsed.success).toBe(true);
   });
 
+  it("cuts or drops bad attribution instead of refusing the booking", () => {
+    const parsed = createBookingInputSchema.safeParse({
+      ...valid,
+      utm: { source: "a".repeat(900), medium: 7, referrer: "r".repeat(900) },
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.utm.source).toHaveLength(160);
+      expect(parsed.data.utm.medium).toBeNull();
+      expect(parsed.data.utm.referrer).toHaveLength(500);
+    }
+  });
+
   it("defaults utm to empty object when omitted", () => {
     const parsed = createBookingInputSchema.safeParse(valid);
     expect(parsed.success).toBe(true);

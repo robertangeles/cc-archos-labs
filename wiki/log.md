@@ -3121,3 +3121,11 @@ Touched: [[2026-05-20-posts-admin-phase-d-backend]], `log.md`.
 Readers said the blog images were getting sloppy and repeating. Confirmed from the live site: 26 AI News posts, 12 subjects (11 twice, the tripod three times, one banned stopwatch runner). Cause: `PHOTO_SUBJECTS` rotated by job count. Rob chose per-story subjects and Sonnet 5.5 if Haiku did badly. Changed `photo.ts` (no rotation; recent alt texts in a fenced appendix; `repeatsRecent` sends a repeat back once), `jobs.ts` (`recentPhotoBriefs` replaces `countSucceeded`, which only fed the rotation), `run.ts`, `wire.ts`, the skill text in `seed-skills.ts` and the photo model default. Tests: `repeatsRecent` is tested against the 26 real alt texts; three mutations (retry order, run.ts ignoring the list, threshold) each failed a test. Real runs: 12 live articles, Haiku vs Sonnet (see [[2026-11-18-fixed-photo-rotation-repeats-and-haiku-converges]]); six Sonnet scenes rendered and viewed. DEV skill row updated (it matched the old seed). Full suite 2941 passed, `tsc` and eslint clean. PROD skill row updated with Rob's go before the deploy (it matched the old seed; no `news_draft_config` override existed, so the Sonnet default applies on deploy; old row saved to `~/archos_prod_skill_editorial_photo_20261118_pre.json`). The independent review caught that my "order does not matter" claim was false: new code with the old row fails every photo job with `missing_setup`, so the row goes first; the runbook says so.
 
 Touched: [[news-draft-pipeline]], [[news-draft-runbook]], [[2026-11-18-fixed-photo-rotation-repeats-and-haiku-converges]], `index.md`, `log.md`.
+
+---
+
+## 2026-11-29 — Saved contact enquiries (built on DEV)
+
+Contact messages are now saved before sending, with campaign tags, an admin list, an unsent alert and 365-day deletion. Migration 0047 applied to DEV only. Full suite 2995 passed, `tsc`, lint and build clean; the code ran against real local Postgres and in a browser. Found and left as is: the contact honeypot's "pretend success" branch cannot be reached, because the schema refuses a filled honeypot with 400 first. PROD steps: [[contact-enquiries]].
+
+Touched: [[contact-enquiries]], `index.md`, `log.md`.

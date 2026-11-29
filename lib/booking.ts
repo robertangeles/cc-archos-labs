@@ -19,6 +19,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { z } from "zod";
+import { cleanTag } from "./campaign-tags";
 import {
   generateSlots,
   workingHoursSchema,
@@ -268,6 +269,8 @@ export function computeIdempotencyKey(input: {
 // Create booking — input validation + insert
 // ----------------------------------------------------------------------------
 
+const campaignTag = z.string().transform(cleanTag).nullish().catch(null);
+
 export const createBookingInputSchema = z.object({
   slotStartUtc: z.string().datetime({ offset: true }),
   slotEndUtc: z.string().datetime({ offset: true }),
@@ -281,14 +284,19 @@ export const createBookingInputSchema = z.object({
     .max(2)
     .default([]),
   prospectTimezone: z.string().min(1).max(80),
+  // Attribution is cut or dropped, never validated: it cannot block a booking.
   utm: z
     .object({
-      source: z.string().max(160).nullish(),
-      medium: z.string().max(160).nullish(),
-      campaign: z.string().max(160).nullish(),
-      content: z.string().max(160).nullish(),
-      term: z.string().max(160).nullish(),
-      referrer: z.string().max(500).nullish(),
+      source: campaignTag,
+      medium: campaignTag,
+      campaign: campaignTag,
+      content: campaignTag,
+      term: campaignTag,
+      referrer: z
+        .string()
+        .transform((v) => v.slice(0, 500))
+        .nullish()
+        .catch(null),
     })
     .default({}),
 });

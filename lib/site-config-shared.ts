@@ -21,6 +21,8 @@ export const SiteSettingsSchema = z.object({
   ogImageUrl: z.string().max(500),
   twitterHandle: z.string().max(50),
   linkedinUrl: z.string().max(500),
+  // Public address shown when the contact form cannot send.
+  contactEmail: z.email().max(254),
 });
 
 export type SiteSettings = z.infer<typeof SiteSettingsSchema>;
@@ -36,4 +38,5 @@ export const SITE_DEFAULTS: SiteSettings = {
   ogImageUrl: "/opengraph-image",
   twitterHandle: "",
   linkedinUrl: "",
+  contactEmail: "rob.angeles@archoslabs.xyz",
 };

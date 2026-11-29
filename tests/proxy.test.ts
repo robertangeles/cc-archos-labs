@@ -140,3 +140,15 @@ describe("admin gate still holds after widening the matcher", () => {
     expect(res.status).toBe(401);
   });
 });
+
+describe("enquiry admin pages are behind the admin gate", () => {
+  it("redirects a signed-out visitor from the list", async () => {
+    const res = await proxy(request("/admin/enquiries"));
+    expect(res.headers.get("location")).toContain("/admin/login");
+  });
+
+  it("refuses a signed-out mark-handled request", async () => {
+    const res = await proxy(request("/api/admin/enquiries/00000000-0000-4000-8000-000000000000"));
+    expect(res.status).toBe(401);
+  });
+});

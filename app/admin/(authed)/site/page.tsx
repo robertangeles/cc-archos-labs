@@ -53,6 +53,7 @@ const fieldDefs: Array<{
   },
   { key: "twitterHandle", label: "Twitter / X handle", hint: "Without the @ — e.g. archoslabs." },
   { key: "linkedinUrl", label: "LinkedIn page URL", hint: "Used in Organization sameAs." },
+  { key: "contactEmail", label: "Public contact email", hint: "Shown to visitors only when the contact form cannot send." },
 ];
 
 export default function AdminSitePage() {
