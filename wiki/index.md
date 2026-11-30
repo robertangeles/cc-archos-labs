@@ -9,7 +9,7 @@ related: [[state]], [[x-article-publishing]], [[2026-11-03-x-articles-autopost]]
 Master catalog of all wiki pages. Read this at the start of every session. For current ship state by route / endpoint / component, read [[state]] first (auto-generated, always fresh). For runtime topology — **two databases** (local DEV Postgres via `.env.local` + Render PROD, schema synced by hand) — read [[deployment-architecture]] before suggesting any deploy / migration / cutover runbook.
 
 ## entities
-- [Contact enquiries](entities/contact-enquiries.md) — every contact message saved, traceable to its campaign link, alerted when unsent. Built on DEV 2026-11-29; release steps inside.
+- [Contact enquiries](entities/contact-enquiries.md) — every contact message saved, traceable to its campaign link, alerted when unsent. Live on PROD 2026-11-30; release steps and alert runbook inside.
 - [Scheduled Social Posts — CRUD lifecycle](entities/scheduled-social-posts.md) — **REMOVED 2026-11-02, kept as history.** The `/account/scheduled-posts` page, `/api/social/*`, the publish cron and the social tables were deleted ([[2026-11-02-remove-skills-workflows-social]]).
 - [Model Studio Canvas](entities/model-studio-canvas.md) — **REMOVED 2026-11-02, kept as history.** The `/workspace/model-studio` list view and React Flow canvas, `/api/model-studio`, and the five `data_model*` tables were deleted ([[2026-11-02-remove-model-studio]]).
 - [Local Dev Setup (bring-up on a fresh machine, e.g. ARCHOS)](entities/local-dev-setup.md) — how to recreate `.env.local` (gitignored, not in a pull), install, and run on a new box. The 3 bootstrap secrets (DATABASE_URL/BOOKING_ENCRYPTION_KEY/AUTH_SECRET), the External-vs-Internal Render DB URL trap, and the puppeteer install recovery. Read first on any new machine.
@@ -105,6 +105,7 @@ Master catalog of all wiki pages. Read this at the start of every session. For c
 - [News draft pipeline design: what Rob decided and what was assumed](decisions/2026-11-02-news-draft-pipeline-design.md) — three posts a day at 9:00, 15:00 and 21:00 New York, one skill per job, realistic photos, Sources built by code; assumed and still to confirm with Rob: a Keep drafts automatically, capped at three per Melbourne day.
 
 ## synthesis
+- [SEO indexing diagnosis, 6 pages indexed (2026-11-26)](synthesis/2026-11-26-seo-indexing-diagnosis.md) — Googlebot fetched 1 blog post in 14 days; no technical block found; internal-link gaps; five proposed fixes await the owner.
 - [Open follow-ups (dated checkpoints)](synthesis/open-followups.md) — forward-looking "check by date X" reminders. Read at session start alongside this index. Resolve + prune entries as they're checked.
 - [Auth + Role Management Port — Status (2026-05-26)](synthesis/2026-05-26-auth-roles-port-status.md) — Shipped T1–T8b (PRs #112–#121). Pending: T9–T10 cutover, T12 /account page. Read first when picking up the auth port mid-stream.
 - [Blog tidy-up — CEO review (2026-05-24)](synthesis/2026-05-24-blog-tidy-ceo-review.md) — CEO review of 4 blog pain points. Mode B (SELECTIVE EXPANSION) locked. 4 → 3 real items + 1 declined (comments — strategic reversal of [[backlog]] line 198). Sections 1–11 complete; T1–T9 enumerated. Verdict: CEO CLEARED — eng review required next.

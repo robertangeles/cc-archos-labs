@@ -8,7 +8,7 @@ related: [[deployment-architecture]], [[2026-10-26-pglite-accepts-what-postgres-
 
 Every contact form message is saved before it is emailed, so a failed send loses nothing.
 
-**Status: PROD table created 2026-11-30 (migration 0047, release step 1). The code ships with PR #275.**
+**Status: live on PROD since 2026-11-30 (PR #275, release steps 1 to 4). Open: step 5, adding the health address to the uptime monitor.**
 
 ## Pieces
 - `contact_enquiry` table: `drizzle/0047_contact_enquiry.sql`. `lib/enquiry.ts` is its only reader and writer.
